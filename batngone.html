@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Me? (Fixed)</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffe4e6;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            /* Đảm bảo chiều cao tối thiểu để nút No có không gian di chuyển */
+            min-height: 400px; 
+            position: relative;
+            overflow: hidden;
+            /* Thêm transition để vị trí của nút No thay đổi mượt hơn */
+            transition: all 0.3s ease; 
+        }
+
+        img {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* Định vị tuyệt đối cho các nút để dễ dàng thao tác vị trí */
+        .buttons {
+            margin-top: 20px;
+            position: relative;
+            height: 50px; /* Cung cấp chiều cao cho khu vực nút */
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        #yesBtn {
+            background-color: #ff69b4;
+            color: white;
+            /* Cố định vị trí của nút Yes */
+            position: absolute;
+            left: 50px; 
+        }
+
+        /* Sửa lỗi: Định vị ban đầu cho nút 'No' ngay trong khu vực nút */
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #333;
+            position: absolute; 
+            left: 200px; /* Vị trí ban đầu cách nút Yes */
+            top: 0px; 
+            z-index: 99; 
+        }
+
+        #heartLoader, #gifResult {
+            margin-top: 30px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="questionContainer">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1bW9tMXR1emVpaTh4anB5eXNqZGQ2Z2FwaHhxeTB6NXZ2eXJmaCZlcD12MV9pbnRlcm5hbF9naWYmY3Q9cw/kaM8Lz8QxYy2A/giphy.gif" alt="Cặp đôi dễ thương"> 
+        
+        <h1>Do you love me?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+        
+        <div id="heartLoader" style="display: none;">❤️🎉</div> 
+        <div id="gifResult" style="display: none;">
+            <p>I knew it! Love you too! 😘</p>
+        </div>
+    </div>
+    
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionContainer = document.getElementById('questionContainer');
+        const heartLoader = document.getElementById('heartLoader');
+        const gifResult = document.getElementById('gifResult');
+
+        // Logic cho nút "No" di chuyển
+        noBtn.addEventListener('mouseover', () => {
+            const containerRect = questionContainer.getBoundingClientRect();
+            const noBtnRect = noBtn.getBoundingClientRect();
+            
+            // Lấy padding của container để tránh nút dính vào mép
+            const padding = 30; 
+            
+            // Sửa lỗi logic tính toán giới hạn di chuyển
+            // Chiều rộng/cao tối đa mà nút có thể đạt đến
+            const maxWidth = containerRect.width - noBtnRect.width - padding * 2;
+            const maxHeight = containerRect.height - noBtnRect.height - padding * 2;
+            
+            // Tạo vị trí ngẫu nhiên
+            // Vị trí phải nằm trong khoảng (padding) đến (maxWidth + padding)
+            const newX = Math.floor(Math.random() * maxWidth) + padding;
+            const newY = Math.floor(Math.random() * maxHeight) + padding;
+
+            // Áp dụng vị trí mới bằng thuộc tính transform để không can thiệp vào CSS 'top'/'left' gốc
+            // và di chuyển mượt mà hơn.
+            // Để sử dụng transform, ta sẽ điều chỉnh logic để thay đổi 'top' và 'left' trực tiếp
+            noBtn.style.left = `${newX}px`;
+
+            noBtn.style.top = `${newY}px`;
+
+        });
+
+        // Logic khi nhấn nút "Yes"
+        yesBtn.addEventListener('click', () => {
+            // Thay vì ẩn, di chuyển nút No ra khỏi tầm nhìn để tránh lỗi layout
+            noBtn.style.left = '-1000px'; 
+            yesBtn.style.display = 'none';
+
+            heartLoader.style.display = 'block';
+            
+            setTimeout(() => {
+                heartLoader.style.display = 'none';
+                gifResult.style.display = 'block';
+            }, 1500);
+        });
+
+        // Logic khi nhấn vào nút "No"
+        noBtn.addEventListener('click', () => {
+            alert("Không thể chọn 'No'! Hãy nhấn 'Yes' đi! 😉");
+        });
+    </script>
+</body>
+</html>
